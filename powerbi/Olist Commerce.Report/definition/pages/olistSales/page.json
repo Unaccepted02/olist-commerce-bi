@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "olistSales",
+  "displayName": "01  Sales",
+  "displayOption": "FitToPage",
+  "width": 1200,
+  "height": 690,
+  "visualInteractions": [
+    {
+      "source": "olistSales0005",
+      "target": "olistSales0002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0005",
+      "target": "olistSales0003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0005",
+      "target": "olistSales0004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0005",
+      "target": "olistSales0006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0006",
+      "target": "olistSales0002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0006",
+      "target": "olistSales0003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistSales0006",
+      "target": "olistSales0004",
+      "type": "DataFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EAF3F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "name": "Olist Commerce",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "string",
+            "sourceColumn": "Year",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order count",
+            "dataType": "int64",
+            "sourceColumn": "Order count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GMV",
+            "dataType": "decimal",
+            "sourceColumn": "GMV",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delivered Orders",
+            "expression": "SUM(Sales[Order count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Item GMV",
+            "expression": "SUM(Sales[GMV])",
+            "formatString": "\"R$ \"#,0.00"
+          },
+          {
+            "name": "Item AOV",
+            "expression": "DIVIDE([Item GMV], [Delivered Orders])",
+            "formatString": "\"R$ \"#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Month\", \"Year\", \"Order count\", \"GMV\"}, {",
+                "        {\"2016-09\", \"2016\", 1, 134.97},",
+                "        {\"2016-10\", \"2016\", 265, 40325.11},",
+                "        {\"2016-12\", \"2016\", 1, 10.9},",
+                "        {\"2017-01\", \"2017\", 750, 111798.36},",
+                "        {\"2017-02\", \"2017\", 1653, 234223.4},",
+                "        {\"2017-03\", \"2017\", 2546, 359198.85},",
+                "        {\"2017-04\", \"2017\", 2303, 340669.68},",
+                "        {\"2017-05\", \"2017\", 3546, 489338.25},",
+                "        {\"2017-06\", \"2017\", 3135, 421923.37},",
+                "        {\"2017-07\", \"2017\", 3872, 481604.52},",
+                "        {\"2017-08\", \"2017\", 4193, 554699.7},",
+                "        {\"2017-09\", \"2017\", 4150, 607399.67},",
+                "        {\"2017-10\", \"2017\", 4478, 648247.65},",
+                "        {\"2017-11\", \"2017\", 7289, 987765.37},",
+                "        {\"2017-12\", \"2017\", 5513, 726033.19},",
+                "        {\"2018-01\", \"2018\", 7069, 924645},",
+                "        {\"2018-02\", \"2018\", 6555, 826437.13},",
+                "        {\"2018-03\", \"2018\", 7003, 953356.25},",
+                "        {\"2018-04\", \"2018\", 6798, 973534.09},",
+                "        {\"2018-05\", \"2018\", 6749, 977544.69},",
+                "        {\"2018-06\", \"2018\", 6099, 856077.86},",
+                "        {\"2018-07\", \"2018\", 6159, 867953.46},",
+                "        {\"2018-08\", \"2018\", 6351, 838576.64}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Month\", type text}, {\"Year\", type text}, {\"Order count\", Int64.Type}, {\"GMV\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Buyers",
+        "columns": [
+          {
+            "name": "Buyer count",
+            "dataType": "int64",
+            "sourceColumn": "Buyer count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Repeat count",
+            "dataType": "int64",
+            "sourceColumn": "Repeat count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observed Buyers",
+            "expression": "SUM(Buyers[Buyer count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat Buyers",
+            "expression": "SUM(Buyers[Repeat count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed Repeat Rate",
+            "expression": "DIVIDE([Repeat Buyers], [Observed Buyers])",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Buyers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Buyer count\", \"Repeat count\"}, {",
+                "        {93358, 2801}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Buyer count\", Int64.Type}, {\"Repeat count\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Delivery",
+        "columns": [
+          {
+            "name": "Timing",
+            "dataType": "string",
+            "sourceColumn": "Timing",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Reviewed count",
+            "dataType": "int64",
+            "sourceColumn": "Reviewed count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Low count",
+            "dataType": "int64",
+            "sourceColumn": "Low count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reviewed Orders",
+            "expression": "SUM(Delivery[Reviewed count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Low Reviews",
+            "expression": "SUM(Delivery[Low count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Low Review Rate",
+            "expression": "DIVIDE([Low Reviews], [Reviewed Orders])",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Delivery",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Timing\", \"Reviewed count\", \"Low count\"}, {",
+                "        {\"On time\", 89443, 8289},",
+                "        {\"Late\", 6381, 3983}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Timing\", type text}, {\"Reviewed count\", Int64.Type}, {\"Low count\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Sales\", \"Buyers\", \"Delivery\"]"
+      }
+    ]
+  }
+}

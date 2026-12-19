@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "olistDelivery",
+  "displayName": "02  Delivery",
+  "displayOption": "FitToPage",
+  "width": 1200,
+  "height": 690,
+  "visualInteractions": [
+    {
+      "source": "olistDelivery0005",
+      "target": "olistDelivery0002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0005",
+      "target": "olistDelivery0003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0005",
+      "target": "olistDelivery0004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0005",
+      "target": "olistDelivery0006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0006",
+      "target": "olistDelivery0002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0006",
+      "target": "olistDelivery0003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olistDelivery0006",
+      "target": "olistDelivery0004",
+      "type": "DataFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EAF3F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

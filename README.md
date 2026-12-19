@@ -47,4 +47,4 @@ The [aggregate CSVs](results/) and [HTML preview](results/preview.html) use the 
 Rscript R/preview.R data/local-export results/preview.html
 ```
 
-See the [Power BI setup](powerbi/README.md) for the local CSV import, Power Query, measures, and report layout.
+Open the [native Power BI project](powerbi/Olist%20Commerce.pbip) from a cloned checkout in Power BI Desktop. Its embedded aggregate snapshot supports Sales, Delivery, and Repeat Buyers pages. See the [Power BI guide](powerbi/README.md) for refresh, interactions, validation, and the optional local order model.
