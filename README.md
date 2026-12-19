@@ -4,7 +4,9 @@
 
 An order-grain analytics project for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback. It combines R, SQLite, and a three-page interactive Power BI report.
 
-<!-- DASHBOARD -->
+![Olist sales and delivery dashboard showing monthly GMV and low review rates by delivery timing](docs/dashboard.png)
+
+*Web dashboard preview from the published aggregates. [Open the HTML source](docs/dashboard.html) or download the Power BI file above for interactive filtering.*
 
 | Question | Historical finding |
 | --- | --- |
@@ -60,3 +62,7 @@ Rscript R/preview.R data/local-export results/preview.html
 ```
 
 Open the [native Power BI project](powerbi/Olist%20Commerce.pbip) from a cloned checkout in Power BI Desktop. Its embedded aggregate snapshot supports Sales, Delivery, and Repeat Buyers pages. See the [Power BI guide](powerbi/README.md) for refresh, interactions, validation, and the optional local order model.
+
+## Rebuild the web preview
+
+Run `python docs/build_dashboard.py` from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open `docs/dashboard.html` locally at 1280 × 700 and capture the viewport as `docs/dashboard.png` after updating the data. Review the date range and annotations when extending the snapshot.
