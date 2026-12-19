@@ -4,9 +4,26 @@
 
 An order-grain analytics project for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback. It combines R, SQLite, and a three-page interactive Power BI report.
 
-![Olist sales and delivery dashboard showing monthly GMV and low review rates by delivery timing](docs/dashboard.png)
+![Olist Power BI delivery page comparing low review rates of 62.42% for late orders and 9.27% for on-time orders](docs/powerbi-delivery.png)
 
-*Web dashboard preview from the published aggregates. [Open the HTML source](docs/dashboard.html) or download the Power BI file above for interactive filtering.*
+*Power BI Desktop · Delivery.* Among 95,824 reviewed orders with known delivery timing, the low review rate differed by 53.15 percentage points. Select **Late** in the report to inspect the 3,983 low reviews among 6,381 late orders.
+
+<details>
+<summary>View the Sales and Repeat buyers pages</summary>
+
+### Sales
+
+![Power BI sales page with 96,478 delivered orders and the monthly item GMV trend](docs/powerbi-sales.png)
+
+Select **2018** to see the 52,783 delivered orders purchased from January through August. The snapshot covers only part of that year.
+
+### Repeat buyers
+
+![Power BI repeat buyers page showing 2,801 repeat buyers among 93,358 buyers](docs/powerbi-repeat-buyers.png)
+
+The 3.00% rate describes repeat purchases observed during the available period. Buyers who first purchased near the end had less time to return.
+
+</details>
 
 | Question | Historical finding |
 | --- | --- |
@@ -64,5 +81,7 @@ Rscript R/preview.R data/local-export results/preview.html
 Open the [native Power BI project](powerbi/Olist%20Commerce.pbip) from a cloned checkout in Power BI Desktop. Its embedded aggregate snapshot supports Sales, Delivery, and Repeat Buyers pages. See the [Power BI guide](powerbi/README.md) for refresh, interactions, validation, and the optional local order model.
 
 ## Rebuild the web preview
+
+The [web dashboard](docs/dashboard.html) and its [static preview](docs/dashboard.png) use the same published aggregates. The report images above come directly from Power BI Desktop via PDF export.
 
 Run `python docs/build_dashboard.py` from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open `docs/dashboard.html` locally at 1280 × 700 and capture the viewport as `docs/dashboard.png` after updating the data. Review the date range and annotations when extending the snapshot.
