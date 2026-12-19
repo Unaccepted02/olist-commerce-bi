@@ -2,7 +2,17 @@
 
 [Download the Power BI report](powerbi/Olist%20Commerce.pbix) · [Desktop checks and expected results](powerbi/QA.md)
 
-An order-grain analytics pipeline for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback.
+An order-grain analytics project for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback. It combines R, SQLite, and a three-page interactive Power BI report.
+
+<!-- DASHBOARD -->
+
+| Question | Historical finding |
+| --- | --- |
+| How much merchandise was sold? | 96,478 delivered orders accounted for BRL 13.22 million in item GMV. |
+| How many buyers came back? | 2,801 of 93,358 observed buyers placed at least two delivered orders (3.00%). |
+| How did ratings differ by delivery timing? | Among orders with a valid review and known timing, 62.42% of late orders received a low rating, compared with 9.27% of on-time orders. |
+
+Start with the delivery segments that contribute the most late orders, then test an intervention with a concurrent comparison group. For retention, calculate an equal-follow-up cohort baseline before testing outreach. [Business recommendations](docs/business-recommendations.md) · [Interview walkthrough and technical Q&A](docs/interview-guide.md)
 
 ## Reproduce
 
@@ -41,7 +51,7 @@ Olist and collaborators published the anonymized Brazilian E-Commerce Public Dat
 
 ## Real Olist results
 
-The local build reconciled 99,441 orders. The 96,478 delivered orders generated BRL 13.22 million in item GMV. Of 93,358 observed buyers, 2,801 placed at least two delivered orders (3.00%). Low ratings appeared on 62.42% of late orders with a review and known delivery timing (3,983 of 6,381), compared with 9.27% of on-time orders (8,289 of 89,443), a gap of 53.15 percentage points.
+The local build reconciled 99,441 source orders. The difference in low-rating rates was 53.15 percentage points (3,983 of 6,381 late orders versus 8,289 of 89,443 on-time orders in the eligible subset). Reviews and delivery timestamps can be missing, and factors such as destination and seller mix can affect the comparison. The repeat rate describes the observed snapshot, where buyers have different follow-up periods.
 
 The [aggregate CSVs](results/) and [HTML preview](results/preview.html) use the real dataset and are shared under CC BY-NC-SA 4.0. Download and open the preview in a browser, or regenerate it from the export.
 
