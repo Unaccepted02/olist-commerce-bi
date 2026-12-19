@@ -1,5 +1,7 @@
 # Olist Commerce BI
 
+[Download the Power BI report](powerbi/Olist%20Commerce.pbix) · [Desktop checks and expected results](powerbi/QA.md)
+
 An order-grain analytics pipeline for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback.
 
 ## Reproduce

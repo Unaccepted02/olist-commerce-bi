@@ -1,6 +1,16 @@
 # Power BI Desktop acceptance checks
 
-**Status: expected results, pending Desktop verification.** The numbers below were recalculated from the published Olist aggregate CSVs. The steps cover Desktop refresh, visual interactions, and the exported PBIX.
+## Desktop verification on 20 December 2026
+
+Power BI Desktop 2.161.851.0 · source `644c6c3` · refreshed embedded snapshot
+
+Sales showed 96,478 delivered orders and R$13,221,498.11 in merchandise value. Selecting 2018 returned 52,783 orders, R$7,218,125.12 and R$136.75 per order. Delivery changed from 12.81% low reviews to 62.42% for Late (3,983 of 6,381). Repeat buyers showed 2,801 of 93,358 (3.00%). Both slicers were cleared and Sales restored.
+
+Saved as [Olist Commerce.pbix](Olist%20Commerce.pbix) after clearing selections. The standalone PBIX reopened in Desktop with the default data visible before any manual refresh. The archive passed its integrity check and contains a data model and 19 visual definitions.
+
+SHA-256: `af02c3235b19f7915add1b288433f0e2b8bce567297359ff1158e90e96023052`
+
+The remaining steps below are repeatable acceptance criteria. Only the observations above are recorded as tested.
 
 ## Open and refresh
 
