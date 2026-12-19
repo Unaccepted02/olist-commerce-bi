@@ -1,0 +1,36 @@
+Delivered Orders =
+CALCULATE(COUNTROWS(Orders), KEEPFILTERS(Orders[status] = "delivered"))
+
+Item GMV =
+CALCULATE(SUM(Orders[item_gmv]), KEEPFILTERS(Orders[status] = "delivered"))
+
+Item AOV =
+DIVIDE([Item GMV], [Delivered Orders])
+
+Delivered Buyers =
+CALCULATE(DISTINCTCOUNT(Orders[buyer_id]), KEEPFILTERS(Orders[status] = "delivered"))
+
+Repeat Buyers =
+VAR DeliveredBuyerIDs =
+    CALCULATETABLE(VALUES(Orders[buyer_id]), KEEPFILTERS(Orders[status] = "delivered"))
+RETURN
+    COALESCE(COUNTROWS(FILTER(DeliveredBuyerIDs, [Delivered Orders] >= 2)), 0)
+
+Observed Repeat Rate =
+DIVIDE([Repeat Buyers], [Delivered Buyers])
+
+Reviewed Orders With Delivery Timing =
+CALCULATE(
+    [Delivered Orders],
+    KEEPFILTERS(NOT ISBLANK(Orders[is_late])),
+    KEEPFILTERS(NOT ISBLANK(Orders[review_score]))
+)
+
+Low Review Orders =
+CALCULATE(
+    [Reviewed Orders With Delivery Timing],
+    KEEPFILTERS(Orders[review_score] <= 2)
+)
+
+Low Review Rate =
+DIVIDE([Low Review Orders], [Reviewed Orders With Delivery Timing])

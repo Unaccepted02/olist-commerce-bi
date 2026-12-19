@@ -7,7 +7,7 @@ tables <- c(orders = "orders", customers = "customers", items = "order_items",
             payments = "order_payments", reviews = "order_reviews")
 for (name in names(tables)) {
   path <- file.path(input, paste0("olist_", tables[[name]], "_dataset.csv"))
-  data <- read.csv(path, na.strings = c("", "NA"), fileEncoding = "UTF-8")
+  data <- read.csv(path, na.strings = c("", "NA"), encoding = "UTF-8")
   DBI::dbWriteTable(con, name, data)
 }
 query <- function(name) {

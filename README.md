@@ -36,3 +36,15 @@ Items, payments and reviews are reduced separately before joining to orders. Pur
 ## Source and license
 
 Olist and collaborators published the anonymized Brazilian E-Commerce Public Dataset under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The pipeline transforms the original tables into order and aggregate metrics. [Original dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+
+## Real Olist results
+
+The local build reconciled 99,441 orders. The 96,478 delivered orders generated BRL 13.22 million in item GMV. Of 93,358 observed buyers, 2,801 placed at least two delivered orders (3.00%). Low ratings appeared on 62.42% of late orders with a review and known delivery timing (3,983 of 6,381), compared with 9.27% of on-time orders (8,289 of 89,443), a gap of 53.15 percentage points.
+
+The [aggregate CSVs](results/) and [HTML preview](results/preview.html) use the real dataset and are shared under CC BY-NC-SA 4.0. Download and open the preview in a browser, or regenerate it from the export.
+
+```sh
+Rscript R/preview.R data/local-export results/preview.html
+```
+
+See the [Power BI setup](powerbi/README.md) for the local CSV import, Power Query, measures, and report layout.
