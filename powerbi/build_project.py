@@ -128,7 +128,7 @@ class Page:
         x, y, width, height = rect
         name = f"{self.key}{len(self.visuals) + 1:04d}"
         appearance = {"show": literal(bool(title)), "text": literal(title),
-                      "fontColor": literal("#123337"), "fontSize": literal(13),
+                      "fontColor": {"solid": {"color": literal("#123337")}}, "fontSize": literal(13),
                       "bold": literal(True), "fontFamily": literal("Segoe UI")}
         config = {"visualType": kind, "drillFilterOtherVisuals": True,
                   "visualContainerObjects": {
@@ -137,6 +137,18 @@ class Page:
                           "color": {"solid": {"color": literal("#FFFFFF")}},
                           "transparency": literal(0)}}],
                   }}
+        if kind == "card":
+            config["objects"] = {
+                "labels": [{"properties": {"fontSize": literal(26), "labelDisplayUnits": literal(1),
+                    "color": {"solid": {"color": literal("#006C67")}}}}],
+                "categoryLabels": [{"properties": {"show": literal(False)}}],
+            }
+        if kind == "barChart":
+            config["objects"] = {"labels": [{"properties": {"show": literal(True),
+                "fontSize": literal(12), "labelPrecision": literal(2)}}]}
+        if kind in ("barChart", "lineChart"):
+            config.setdefault("objects", {})["dataPoint"] = [{"properties": {
+                "defaultColor": {"solid": {"color": literal("#087F78")}}}}]
         if roles:
             config["query"] = {"queryState": {
                 role: {"projections": [projection(*entry) for entry in entries]}

@@ -31,9 +31,13 @@
               }
             },
             "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#123337'"
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123337'"
+                    }
+                  }
                 }
               }
             },

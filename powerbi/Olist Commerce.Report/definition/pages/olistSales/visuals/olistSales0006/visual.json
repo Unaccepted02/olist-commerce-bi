@@ -31,9 +31,13 @@
               }
             },
             "fontColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "'#123337'"
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123337'"
+                    }
+                  }
                 }
               }
             },
@@ -86,6 +90,25 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#087F78'"
+                    }
+                  }
                 }
               }
             }
